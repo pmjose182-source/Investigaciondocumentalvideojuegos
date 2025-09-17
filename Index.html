@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Next Level Encuesta</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Animación verde al seleccionar */
+    .juego-seleccionado {
+      animation: flashGreen 0.4s ease-in-out;
+    }
+
+    @keyframes flashGreen {
+      0% { background-color: #22c55e; transform: scale(1.05); }
+      100% { background-color: #1f2937; transform: scale(1); }
+    }
+  </style>
+</head>
+<body class="bg-black text-red-600 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="flex justify-between items-center px-6 py-4 border-b border-gray-700">
+    <h1 class="text-2xl font-bold">🎮 Next Level Encuesta</h1>
+    <button id="themeToggle" class="p-2 rounded-full bg-gray-800 hover:bg-gray-700 transition">
+      🌙
+    </button>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-grow flex items-center justify-center p-6">
+    <div class="max-w-3xl w-full bg-gray-900 p-6 rounded-lg shadow-lg">
+      <form id="encuestaForm" class="space-y-4">
+        <h2 class="text-xl font-semibold">Datos personales</h2>
+
+        <input type="text" id="nombre" placeholder="Nombre" class="w-full p-2 rounded bg-gray-800 border border-gray-700" required>
+        <input type="text" id="apellido" placeholder="Apellido" class="w-full p-2 rounded bg-gray-800 border border-gray-700" required>
+        <input type="number" id="edad" placeholder="Edad" class="w-full p-2 rounded bg-gray-800 border border-gray-700" required>
+        <textarea id="opinion" placeholder="¿Qué opinas sobre los videojuegos?" class="w-full p-2 rounded bg-gray-800 border border-gray-700" required></textarea>
+
+        <h2 class="text-xl font-semibold">Elige tus juegos favoritos</h2>
+        <div id="juegosContainer" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+
+        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 p-2 rounded font-bold">
+          Enviar Encuesta
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    // Lista de juegos que pusiste
+    const juegos = [
+      "Free Fire",
+      "Super Mario Odyssey",
+      "Minecraft",
+      "Fortnite",
+      "Call of Duty",
+      "Grand Theft Auto V",
+      "League of Legends",
+      "Clash Royale",
+      "Among Us",
+      "Red Dead Redemption 2",
+      "Roblox",
+      "Banana Kong",
+      "Need for speed",
+      "Overwatch 2",
+      "Valorant",
+      "PUBG",
+      "Halo Infinite",
+      "Angry birds",
+      "God of War Ragnarok",
+      "FIFA 25"
+    ];
+
+    // Renderizar juegos
+    const container = document.getElementById("juegosContainer");
+    juegos.forEach(juego => {
+      const label = document.createElement("label");
+      label.className = "flex items-center gap-2 p-2 rounded bg-gray-800 cursor-pointer hover:bg-gray-700 transition";
+      label.innerHTML = `<input type="checkbox" value="${juego}" class="checkbox"> ${juego}`;
+      container.appendChild(label);
+    });
+
+    // Enviar formulario
+    document.getElementById("encuestaForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const data = {
+        nombre: document.getElementById("nombre").value,
+        apellido: document.getElementById("apellido").value,
+        edad: document.getElementById("edad").value,
+        opinion: document.getElementById("opinion").value,
+        juegos: [...document.querySelectorAll(".checkbox:checked")].map(el => el.value)
+      };
+
+      const res = await fetch("/api/encuestas", { // <-- ruta corregida
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      alert(result.message);
+      document.getElementById("encuestaForm").reset(); // limpiar formulario
+    });
+
+    // Modo oscuro/claro
+    const toggle = document.getElementById("themeToggle");
+    toggle.addEventListener("click", () => {
+      document.body.classList.toggle("bg-black");
+      document.body.classList.toggle("text-red-600");
+      document.body.classList.toggle("bg-gray-100");
+      document.body.classList.toggle("text-gray-900");
+      toggle.textContent = toggle.textContent === "🌙" ? "☀️" : "🌙";
+    });
+
+    // Animación verde al seleccionar juego
+    container.addEventListener("change", (e) => {
+      if (e.target.classList.contains("checkbox") && e.target.checked) {
+        e.target.parentElement.classList.add("juego-seleccionado");
+        setTimeout(() => {
+          e.target.parentElement.classList.remove("juego-seleccionado");
+        }, 400);
+      }
+    });
+  </script>
+</body>
+</html>

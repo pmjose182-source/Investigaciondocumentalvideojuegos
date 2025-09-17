@@ -1,0 +1,35 @@
+[
+  {
+    "nombre": "Marlon",
+    "apellido": "Palacios",
+    "edad": "17",
+    "opinion": "son buenos con un uso moderado",
+    "juegos": [
+      "Minecraft",
+      "Among Us",
+      "Red Dead Redemption 2"
+    ]
+  },
+  {
+    "nombre": "Alejandra",
+    "apellido": "Marcia",
+    "edad": "14",
+    "opinion": "algo buenos en ciertos aspectos ",
+    "juegos": [
+      "Super Mario Odyssey",
+      "Minecraft",
+      "Grand Theft Auto V",
+      "Among Us"
+    ]
+  },
+  {
+    "nombre": "Andrea",
+    "apellido": "Zapata",
+    "edad": "10",
+    "opinion": "me encantannnnn",
+    "juegos": [
+      "Free Fire",
+      "Roblox"
+    ]
+  }
+]
